@@ -1,4 +1,4 @@
-import { createBudget } from './budget.js?v=24';
+import { createBudget } from './budget.js?v=25';
 // Spacetime scenes, drawn as fine luminous lines and all computed from the physics:
 //   michell   artist’s impression of a hypothetical dark star
 //   fabric    the curved space around the hole: Flamm's embedding (1916) of Schwarzschild's solution
@@ -38,8 +38,9 @@ function resize() {
   composer.setPixelRatio(pr); composer.setSize(w, h);
 }
 function aim(c) {
-  const { target: [tx, ty, tz], az, el, R, fov, ox = 0, oy = 0 } = c;
-  const stageHeight = Math.min(H, W*9/16);
+  let { target: [tx, ty, tz], az, el, R, fov, ox = 0, oy = 0 } = c;
+  if (window.PHONE) ({ ox, oy, fov } = window.PHONE.st(curName, ox, oy, fov));      // phone only (js/phone.js)
+  const stageHeight = Math.min(H, W*(window.PHONE ? window.PHONE.k : 9/16));
   camera.fov = 360/Math.PI * Math.atan(Math.tan(fov*Math.PI/360)*H/stageHeight);
   camera.aspect = W / H;
   camera.position.set(tx + R * Math.cos(el) * Math.sin(az), ty + R * Math.sin(el), tz + R * Math.cos(el) * Math.cos(az));

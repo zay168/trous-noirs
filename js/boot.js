@@ -10,11 +10,14 @@
   // where the shadow of the opening shot will be (scene.js preset 'hero': dist 18, offx .70, offy .06, fov .31)
   const first = parseInt(location.hash.slice(1)) || 0;
   function place() {
-    const H = Math.min(innerHeight, innerWidth * 9/16), W = innerWidth;
-    const hero = first === 0, r = 18, fov = .31, ox = hero ? .70 : 0, oy = hero ? .06 : 0;
+    const H = Math.min(innerHeight, innerWidth * (window.PHONE ? window.PHONE.k : 9/16)), W = innerWidth;
+    const hero = first === 0, r = 18;
+    let fov = .31, ox = hero ? .70 : 0, oy = hero ? .06 : 0;
+    if (window.PHONE && hero) ({ fov, offx: ox, offy: oy } = window.PHONE.shot('hero', { fov, offx: ox, offy: oy }));
     const a = Math.asin(1.5 * Math.sqrt(3) / r * Math.sqrt(1 - 1 / r));   // apparent angular radius of the shadow
     const R = Math.tan(a) / fov * H / 2;
     const ring = $('bootRing');
+    if (!ring) return;                    // the loader is gone once the talk is revealed
     ring.style.left = (W / 2 + ox * H / 2 - R) + 'px';
     ring.style.top = (innerHeight / 2 - oy * H / 2 - R) + 'px';
     ring.style.width = ring.style.height = 2 * R + 'px';

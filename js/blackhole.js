@@ -1,4 +1,4 @@
-import { createBudget } from './budget.js?v=24';
+import { createBudget } from './budget.js?v=25';
 // A Schwarzschild black hole, ray-traced live. For every pixel a light ray is followed backwards from the
 // camera along its exact orbit (Binet equation, units Rs = 1). Rays that fall below r = 1 never come back:
 // that is the shadow. Rays that cross the disk plane between
@@ -362,7 +362,8 @@ export function createBlackHole(canvas) {
   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
   const vs = sh(gl.VERTEX_SHADER, VS);
   const mk = src => { const f = sh(gl.FRAGMENT_SHADER, src), p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, f); gl.linkProgram(p); p.fs = f; return p; };
-  const pr = mk(FS), pDown = hdr && mk(DOWN), pUp = hdr && mk(UP), pComp = hdr && mk(COMP);
+  // On a phone only, the stage height follows the orientation (js/phone.js); the desktop compiles FS untouched.
+  const pr = mk(window.PHONE ? FS.replace('uniform vec2 uRes;', 'uniform vec2 uRes; uniform float uStageK;').replace('uRes.x*9./16.', 'uRes.x*uStageK') : FS), pDown = hdr && mk(DOWN), pUp = hdr && mk(UP), pComp = hdr && mk(COMP);
   const progs = [pr, pDown, pUp, pComp].filter(Boolean);
   let linked = false;
   function finishLink() {
@@ -491,6 +492,7 @@ export function createBlackHole(canvas) {
     gl.viewport(0, 0, W, H);
     gl.uniform1f(U('uHDR'), hdr ? 1 : 0);
     gl.uniform2f(U('uRes'), W, H);
+    if (window.PHONE) gl.uniform1f(U('uStageK'), window.PHONE.k);
     gl.uniform1f(U('uTime'), (now - t0) / 1000);
     gl.uniform1f(U('uCompanion'), v.companion);
     // The lifetime scales as mass cubed. Fade out at the unresolved endpoint.

@@ -1,5 +1,5 @@
 // Camera presets for each slide (data-scene). deck.js calls Scene.set(name) on every slide change.
-import { createBlackHole } from './blackhole.js?v=24';
+import { createBlackHole } from './blackhole.js?v=25';
 
 // Every shot sets the entire lens, including the field of view, to make reverse navigation deterministic.
 const shot = params => ({
@@ -91,7 +91,7 @@ if(requested!=='eco') {
 window.BH=BH || {first:Promise.resolve()};
 
 function loadGeometry(){
-  if(!loading) loading=import('./spacetime.js?v=24').then(module=>{
+  if(!loading) loading=import('./spacetime.js?v=25').then(module=>{
     ST=module.ST;
     return ST;
   });
@@ -120,7 +120,7 @@ window.Scene={
     }
     ST?.hide();
     if(name==='off') return;
-    const p=P[name]||P.hero;
+    const p=window.PHONE ? window.PHONE.shot(name,P[name]||P.hero) : (P[name]||P.hero);
     if(name!==previous) BH.begin(name);
     if(name==='far'||previous==='far'||name==='lens'||!previous||previous==='off'||
        previous.startsWith('st-')||!!p.eht!==!!P[previous]?.eht) BH.jump(p);
@@ -129,7 +129,9 @@ window.Scene={
   finale(inside) {
     if(current!=='close') return;
     if(recorded) {panel.classList.toggle('diving',inside);return;}
-    BH.set(inside ? {fov:.088,offy:0,incl:.012,disk:0,sky:0,expo:.15} : P.close);
+    const dive={fov:.088,offy:0,incl:.012,disk:0,sky:0,expo:.15};
+    if(window.PHONE) BH.set(inside ? window.PHONE.dive(dive) : window.PHONE.shot('close',P.close));
+    else BH.set(inside ? dive : P.close);
   },
   toggleDoppler() {
     doppler=!doppler;
@@ -142,4 +144,9 @@ window.Scene={
     else ST?.restart();
   }
 };
+// Phone only: turning the phone reframes the current shot (js/phone.js fires this event).
+window.addEventListener('phone-orient',()=>{
+  if(recorded||!current||current==='off'||current.startsWith('st-')) return;
+  BH.set(window.PHONE.shot(current,P[current]||P.hero));
+});
 dispatchEvent(new Event('scene-boot'));

@@ -1,0 +1,202 @@
+/* Phone mode (loaded by js/phone.js only on a phone). The desktop talk is a 1920×1080 stage scaled to the
+   window; on a phone that would shrink the text to a few pixels. Here the stage becomes the screen itself and
+   every slide is laid out again for the finger, in portrait and in landscape. The renders are not touched:
+   only their framing changes (js/phone.js). */
+
+html.phone { --pad: 22px; --top: max(14px, env(safe-area-inset-top)); --bot: max(16px, env(safe-area-inset-bottom));
+  --l: max(var(--pad), env(safe-area-inset-left)); --r: max(var(--pad), env(safe-area-inset-right)); }
+html.phone, html.phone body { overscroll-behavior: none; }
+html.phone body { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100%; }
+html.phone #bh, html.phone #st, html.phone #gl { width: 100%; height: 100%; }
+html.phone #stage { left: 0; top: 0; width: 100%; height: 100%; transform: none !important; }
+html.phone .drag-hint { touch-action: none; }
+html.phone #notes { display: none !important; }
+
+/* HUD: chapter at the top left, slide number at the top right, clear of the notch */
+html.phone .hud { font-size: 9.5px; letter-spacing: .09em; }
+html.phone #hudTL { left: var(--l); top: var(--top); max-width: 70%; }
+html.phone #hudTR { right: var(--r); top: var(--top); }
+html.phone #progress { height: 2px; }
+
+/* type, shared by both orientations; sizes follow the short side of the screen */
+html.phone .slide .rv { padding-bottom: .1em; margin-bottom: -.1em; }
+html.phone .slide [style*="margin-top"] { margin-top: 14px !important; }
+html.phone .slide .label + .h1, html.phone .slide .label + .giant { margin-top: 8px !important; }
+html.phone .slide .body, html.phone .slide .lead { max-width: none !important; }
+html.phone .slide .body b { font-weight: 600; }
+html.phone .specs > div { gap: 12px; }
+html.phone .eq { white-space: normal; }
+html.phone .switch { font-size: 12px; margin-top: 16px !important; gap: 10px; min-height: 44px; }
+html.phone .switch kbd { display: none; }
+html.phone button.switch { border: 1px solid #ffffff3d; border-radius: 999px; padding: 0 16px; background: #0006; backdrop-filter: blur(6px); }
+html.phone button.switch::after { inset: -8px; }
+
+/* the text lives in a panel that scrolls by itself if a phone is very small; revealed paragraphs scroll into view */
+html.phone .slide .col { display: block; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+html.phone .slide .col::-webkit-scrollbar { display: none; }
+html.phone .slide .col > .label:last-child { margin-top: 18px !important; color: var(--cyan); }
+
+/* the LIGO sound and the opening hints */
+html.phone .listen { position: absolute; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid #ffb66680; background: #ff8a2a1f; color: #ffd7a3; font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; z-index: 3; }
+html.phone .listen i { width: 0; height: 0; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+html.phone .slide:not(.active) .listen { visibility: hidden; }
+#phoneHint { position: absolute; left: var(--l); right: var(--r); bottom: calc(var(--bot) + 4px); display: flex; justify-content: space-between;
+  font: 500 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #ffffff8c; opacity: 0; transition: opacity 1s ease 2.6s; }
+#s-open.active #phoneHint { opacity: 1; }
+#phoneFull { position: fixed; z-index: 50; right: var(--r); bottom: calc(var(--bot) + 30px); width: 40px; height: 40px; display: grid; place-items: center;
+  border: 1px solid #ffffff2e; border-radius: 50%; background: #0007; backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .6s; }
+#phoneFull svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 1.6; }
+body[data-shot=hero] #phoneFull { opacity: 1; pointer-events: auto; }
+html.booting #phoneFull { opacity: 0 !important; }
+
+/* ================================ PORTRAIT ================================ */
+html.phone.portrait .hud { mix-blend-mode: normal; }
+html.phone.portrait .slide::before, html.phone.portrait #s-schwarz::before, html.phone.portrait #s-hawking::before,
+html.phone.portrait #s-tides::before, html.phone.portrait #s-open::before, html.phone.portrait #s-close::before {
+  background: linear-gradient(180deg, #01030a8c 0, transparent 13%, transparent 40%, #01030ad0 58%, #01030a 78%) !important; mask-image: none !important; }
+html.phone.portrait .slide .col { left: var(--l) !important; right: var(--r); width: auto !important; top: auto; bottom: calc(var(--bot) + 18px); max-height: 50%;
+  -webkit-mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 10px), transparent); padding: 10px 0; }
+html.phone.portrait .slide .h1 { font-size: clamp(30px, 9.2vw, 40px) !important; line-height: 1.02; letter-spacing: -.04em; }
+html.phone.portrait .slide .giant { font-size: clamp(84px, 27vw, 118px) !important; }
+html.phone.portrait .slide .lead { font-size: clamp(16px, 4.6vw, 19px) !important; line-height: 1.34; }
+html.phone.portrait .slide .body { font-size: clamp(14.5px, 3.9vw, 16.5px) !important; line-height: 1.46 !important; }
+html.phone.portrait .slide .label { font-size: 10.5px !important; }
+html.phone.portrait .slide .h2 { font-size: clamp(22px, 6.4vw, 27px) !important; }
+html.phone.portrait .slide .eq { font-size: clamp(24px, 7vw, 30px) !important; }
+html.phone.portrait .specs > div { padding: 9px 0; }
+html.phone.portrait .specs .k { font-size: 10px; }
+html.phone.portrait .specs .v { font-size: clamp(28px, 8.4vw, 36px) !important; }
+html.phone.portrait .specs .v small { font-size: 9.5px; margin-left: 5px; }
+
+/* 00 opening */
+html.phone.portrait .cover { left: var(--l); right: var(--r); top: auto; bottom: calc(var(--bot) + 40px); }
+html.phone.portrait .cover h1 { font-size: clamp(76px, 22vw, 100px); margin: 0 0 18px -4px; }
+html.phone.portrait .cover .rv:nth-child(2) { font-size: clamp(86px, 25vw, 114px); margin-top: -6px; padding-left: 4px; }
+html.phone.portrait .cover .rv span { padding-right: 10px; }
+html.phone.portrait .cover .lead { font-size: 17px; }
+
+/* 07 S2: the orbit on top, the readings below */
+html.phone.portrait #s2c { left: 50% !important; right: auto !important; top: calc(var(--top) + 26px) !important; width: min(100%, 50svh) !important; height: auto !important; translate: -50% 0; }
+html.phone.portrait #s-s2 .col { max-height: 47%; }
+html.phone.portrait #s-schwarz .col { max-height: 58%; }
+
+/* 08 LIGO */
+html.phone.portrait #s-ligo::before { background: linear-gradient(#000d 0, #0004 30%, #0006 52%, #000d 70%, #000) !important; }
+html.phone.portrait #s-ligo > .hdr + .abs { left: var(--l) !important; right: var(--r); width: auto !important; top: calc(var(--top) + 34px) !important; }
+html.phone.portrait #s-ligo .h1 { font-size: clamp(32px, 9.6vw, 42px) !important; }
+html.phone.portrait #gwc { left: var(--l) !important; top: 27% !important; width: calc(100% - var(--l) - var(--r)) !important; height: auto !important; transform: scaleY(1.5) !important; }
+html.phone.portrait #s-ligo .abs.label { left: var(--l) !important; right: var(--r); top: 39% !important; font-size: 10px; line-height: 1.6; }
+html.phone.portrait #s-ligo .listen { left: var(--l); top: calc(39% + 44px); }
+html.phone.portrait #s-ligo > .abs:last-child { left: var(--l) !important; right: var(--r); width: auto !important; top: auto !important; bottom: calc(var(--bot) + 18px);
+  grid-template-columns: 1fr 1fr !important; }
+html.phone.portrait #s-ligo > .abs:last-child > div { padding: 12px 12px 10px 0 !important; border-left: 0 !important; border-bottom: 1px solid var(--line); }
+html.phone.portrait #s-ligo > .abs:last-child > div:nth-child(even) { padding-left: 14px !important; border-left: 1px solid var(--line) !important; }
+html.phone.portrait #s-ligo .h2 { font-size: 26px; margin-top: 4px !important; }
+html.phone.portrait #s-ligo .eq-note { font-size: 10.5px; line-height: 1.4; }
+
+/* 09 M87* and 11 Sgr A*: the photograph above, the text below */
+html.phone.portrait #s-eht .eht-img, html.phone.portrait #s-sgra > .hdr + .abs {
+  left: 0 !important; right: 0 !important; top: 0 !important; bottom: auto !important; width: auto !important; height: 60% !important; background-size: cover !important; background-position: 50% 42% !important;
+  -webkit-mask-image: linear-gradient(#000 62%, transparent) !important; mask-image: linear-gradient(#000 62%, transparent) !important; }
+html.phone.portrait #s-eht .col, html.phone.portrait #s-sgra .col { max-height: 46%; }
+
+/* 10 our render, blurred to the telescope, above the real image */
+html.phone.portrait #s-compare > .hdr + .abs { left: var(--l) !important; right: var(--r); width: auto !important; top: calc(var(--top) + 30px) !important; }
+html.phone.portrait #s-compare .h1 { font-size: clamp(28px, 8.4vw, 36px) !important; }
+html.phone.portrait #s-compare > div[style*="m87"] { left: 50% !important; top: 57% !important; width: min(64vw, 30svh) !important; height: min(64vw, 30svh) !important; translate: -50% 0; background-size: auto 160% !important; }
+html.phone.portrait #s-compare .abs.label { left: var(--l) !important; right: var(--r); width: auto !important; font-size: 9.5px !important; }
+html.phone.portrait #s-compare .abs.label:nth-last-child(2) { top: 50.5% !important; }
+html.phone.portrait #s-compare .abs.label:last-child { top: calc(57% + min(64vw, 30svh) + 12px) !important; }
+html.phone.portrait #bh.eht { filter: blur(min(4.3vw, 2vh)) saturate(1.25); }
+
+/* 12 clocks */
+html.phone.portrait #s-time .giant { font-size: clamp(56px, 17vw, 74px) !important; }
+html.phone.portrait #s-time .col > div[style*="grid"] > div:last-child { padding-left: 16px !important; }
+
+/* 15 the end */
+html.phone.portrait #s-close > .abs:not(.byline) { bottom: calc(var(--bot) + 112px) !important; }
+html.phone.portrait #s-close .giant { font-size: clamp(40px, 12vw, 52px) !important; }
+html.phone.portrait #s-close .byline { bottom: calc(var(--bot) + 44px); }
+html.phone.portrait .signature { font-size: 15px; }
+html.phone.portrait .signature strong { font-size: 26px; }
+
+/* 16 sources: one column that scrolls, above the rim of the disk */
+html.phone #s-sources > .abs { columns: 1 !important; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+html.phone #s-sources > .abs::-webkit-scrollbar { display: none; }
+html.phone.portrait #s-sources > .abs { left: var(--l) !important; right: var(--r); width: auto !important; top: calc(var(--top) + 46px) !important; bottom: 26%;
+  font-size: 13px !important; line-height: 1.42 !important; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); padding-bottom: 30px; }
+html.phone.portrait #s-sources { background: linear-gradient(180deg, #01030a 0%, #02040af2 62%, transparent 80%) !important; }
+html.phone #s-sources br { display: block; content: ""; margin-top: 10px; }
+
+/* recorded fallback (weak GPUs): fill the screen and keep the hole in the upper part */
+html.phone.portrait #playback { object-fit: cover; height: 64%; object-position: 76% 50%; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+html.phone.portrait body[data-shot=close] #playback, html.phone.portrait body[data-shot=credits] #playback { object-position: 50% 50%; }
+html.phone.portrait body[data-shot=st-fabric] #playback { object-position: 28% 50%; }
+html.phone.portrait body[data-shot=st-waves] #playback { height: 100%; object-position: 50% 50%; mask-image: none; -webkit-mask-image: none; }
+html.phone.portrait body[data-shot=eht] #playback { height: 50%; object-position: 18% 50%; }
+
+/* ================================ LANDSCAPE ================================ */
+/* The phone is wider than 16:9, so the renders keep their desktop framing: the text takes the left of the screen. */
+html.phone.landscape { --pad: 18px; }
+html.phone.landscape .slide .col { left: var(--l) !important; width: 47% !important; top: calc(var(--top) + 22px); bottom: calc(var(--bot) + 6px);
+  display: flex; justify-content: safe center; padding: 6px 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 8px, #000 calc(100% - 8px), transparent); mask-image: linear-gradient(transparent, #000 8px, #000 calc(100% - 8px), transparent); }
+html.phone.landscape .slide .col > * { flex: none; }
+html.phone.landscape .slide [style*="margin-top"] { margin-top: max(8px, 2.6vh) !important; }
+html.phone.landscape .slide .h1 { font-size: clamp(24px, 8.4vh, 40px) !important; line-height: 1.02; letter-spacing: -.04em; }
+html.phone.landscape .slide .giant { font-size: clamp(60px, 22vh, 104px) !important; }
+html.phone.landscape .slide .lead { font-size: clamp(14px, 4.3vh, 19px) !important; line-height: 1.32; }
+html.phone.landscape .slide .body { font-size: clamp(12.5px, 3.6vh, 16px) !important; line-height: 1.42 !important; }
+html.phone.landscape .slide .label { font-size: clamp(9px, 2.5vh, 11px) !important; }
+html.phone.landscape .slide .h2 { font-size: clamp(18px, 5.6vh, 26px) !important; }
+html.phone.landscape .slide .eq { font-size: clamp(18px, 6vh, 28px) !important; }
+html.phone.landscape .specs > div { padding: max(5px, 1.5vh) 0; }
+html.phone.landscape .specs .k { font-size: clamp(8.5px, 2.3vh, 10px); }
+html.phone.landscape .specs .v { font-size: clamp(20px, 7vh, 32px) !important; }
+html.phone.landscape .specs .v small { font-size: 9px; margin-left: 5px; }
+html.phone.landscape .switch { min-height: 36px; margin-top: 10px !important; }
+
+html.phone.landscape .cover { left: var(--l); top: auto; bottom: calc(var(--bot) + 30px); }
+html.phone.landscape .cover h1 { font-size: clamp(56px, 21vh, 96px); margin: 0 0 12px -3px; }
+html.phone.landscape .cover .rv:nth-child(2) { font-size: clamp(64px, 24vh, 110px); margin-top: -4px; }
+html.phone.landscape .cover .lead { font-size: clamp(13px, 4vh, 17px); }
+html.phone.landscape #phoneHint { left: auto; width: 40%; gap: 18px; }
+
+html.phone.landscape #s-schwarz .col, html.phone.landscape #s-sgra .col { left: auto !important; right: var(--r); width: 44% !important; }
+
+html.phone.landscape #s2c { left: auto !important; right: var(--r) !important; top: 50% !important; height: 92% !important; width: auto !important; translate: 0 -50%; }
+html.phone.landscape #s-s2 .col { width: 44% !important; }
+
+html.phone.landscape #s-ligo > .hdr + .abs { left: var(--l) !important; width: 70% !important; top: calc(var(--top) + 36px) !important; }
+html.phone.landscape #s-ligo .h1 { font-size: clamp(24px, 8vh, 38px) !important; }
+html.phone.landscape #gwc { left: var(--l) !important; top: 31% !important; width: 62% !important; height: auto !important; transform: none !important; }
+html.phone.landscape #s-ligo .abs.label { left: var(--l) !important; top: auto !important; bottom: calc(var(--bot) + 92px); width: 60%; font-size: 9px; }
+html.phone.landscape #s-ligo .listen { right: var(--r); top: calc(var(--top) + 22px); min-height: 36px; }
+html.phone.landscape #s-ligo > .abs:last-child { left: var(--l) !important; right: var(--r); width: auto !important; top: auto !important; bottom: calc(var(--bot) + 4px); }
+html.phone.landscape #s-ligo > .abs:last-child > div { padding: 8px 14px 0 !important; }
+html.phone.landscape #s-ligo > .abs:last-child > div:first-child { padding-left: 0 !important; }
+html.phone.landscape #s-ligo .h2 { font-size: clamp(16px, 5vh, 24px); margin-top: 2px !important; }
+html.phone.landscape #s-ligo .eq-note { font-size: 9px; line-height: 1.35; }
+
+html.phone.landscape #s-eht .eht-img { width: 58% !important; background-size: cover !important; }
+html.phone.landscape #s-sgra > .hdr + .abs { width: 58% !important; }
+html.phone.landscape #s-eht .col { width: 40% !important; }
+
+/* 10: the same geometry as on the 16:9 stage, expressed in screen heights around the centre */
+html.phone.landscape #s-compare > div[style*="m87"] { left: calc(50% + 5.93vh) !important; top: 27.8vh !important; width: 57.4vh !important; height: 57.4vh !important; }
+html.phone.landscape #s-compare .h1 { font-size: 7.8vh !important; }
+html.phone.landscape #s-compare > .hdr + .abs { left: calc(50% - 80vh) !important; width: auto !important; top: 10vh !important; }
+html.phone.landscape #s-compare .abs.label { top: 88vh !important; width: 57.4vh !important; font-size: 8.5px !important; }
+html.phone.landscape #s-compare .abs.label:nth-last-child(2) { left: calc(50% - 63.3vh) !important; }
+html.phone.landscape #s-compare .abs.label:last-child { left: calc(50% + 5.93vh) !important; }
+
+html.phone.landscape #s-time .giant { font-size: clamp(44px, 15vh, 72px) !important; }
+html.phone.landscape #s-close > .abs:not(.byline) { bottom: calc(var(--bot) + 64px) !important; }
+html.phone.landscape #s-close .giant { font-size: clamp(34px, 11vh, 52px) !important; }
+html.phone.landscape #s-close .byline { bottom: calc(var(--bot) + 16px); }
+html.phone.landscape .signature { font-size: 13px; }
+html.phone.landscape .signature strong { font-size: 22px; }
+html.phone.landscape #s-sources > .abs { left: var(--l) !important; right: var(--r); width: auto !important; top: calc(var(--top) + 40px) !important; bottom: 18%;
+  columns: 2 !important; column-gap: 28px !important; font-size: 11.5px !important; line-height: 1.38 !important; }
+html.phone.landscape #playback { object-fit: cover; }
