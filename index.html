@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trous noirs</title>
+<meta name="description" content="Un exposé sur les trous noirs, avec un trou noir calculé en direct, les vraies données de LIGO et les images de l'Event Horizon Telescope.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/fonts/IBMPlexMono-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Archivo-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/bh.css?v=24">
+</head>
+<body>
+<div id="boot" aria-label="Chargement">
+  <div id="bootRing"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="49"/><circle class="arc" id="bootArc" cx="50" cy="50" r="49"/></svg></div>
+  <div class="bt tl"><b>Trous noirs</b><br>Calcul de la lumière en cours</div>
+  <ol class="bt" id="bootList"></ol>
+  <div class="bt pc"><span id="bootPct">000</span><small>%</small></div>
+</div>
+<script src="js/boot.js?v=24"></script>
+<canvas id="bh"></canvas><canvas id="st"></canvas>
+<div id="vignette"></div><div id="grain"></div>
+<div class="hud" id="hudTL"><b>Trous noirs</b><br><span id="hudCh"></span></div>
+<div class="hud" id="hudTR"><span id="hudNo">00</span></div>
+<div id="viewport"><div id="stage">
+
+<!-- 00 · OUVERTURE -->
+<section class="slide no-chrome" id="s-open" data-scene="hero" data-ch="Prologue">
+  <div class="cover">
+    <h1><span class="rv"><span>Trous</span></span> <span class="rv"><span>noirs</span></span></h1>
+    <div class="lead">Là où l’espace se referme sur lui-même.</div>
+  </div>
+</section>
+
+<!-- 01 · 1783 -->
+<section class="slide" id="s-michell" data-scene="st-michell" data-ch="I. L’idée" data-sub="Angleterre, 1783">
+  <div class="col" style="left:96px;width:760px">
+    <div class="label">John Michell, pasteur et astronome</div>
+    <div class="giant rv" style="font-size:220px;margin-top:20px"><span>1783</span></div>
+    <div class="lead" style="margin-top:32px">Un pasteur anglais imagine des « étoiles sombres » : des astres si massifs que même la lumière ne pourrait pas s’en échapper.</div>
+    <div class="f" style="margin-top:48px">
+      <div class="label">Vitesse de libération</div>
+      <div class="eq" style="margin-top:14px"><i>v</i> = √(2<i>GM</i> / <i>r</i>)</div>
+      <div class="body" style="margin-top:14px">Une balle lancée assez vite quitte la Terre. Si cette vitesse dépasse celle de la lumière, plus rien ne sort.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · 1916 -->
+<section class="slide" id="s-schwarz" data-scene="st-fabric" data-ch="I. L’idée" data-sub="Front russe, 1916">
+  <div class="col" style="left:1000px;width:824px">
+    <div class="label">Karl Schwarzschild, astronome et artilleur</div>
+    <div class="h1" style="margin-top:24px"><span class="rv"><span>Une équation</span></span><span class="rv"><span>écrite au front.</span></span></div>
+    <div class="body" style="margin-top:28px">Fin 1915, Einstein publie la relativité générale. Quelques semaines plus tard, depuis le front russe, Schwarzschild en trouve la première solution exacte. Elle contient un rayon où tout bascule. Il meurt quelques mois après, de maladie.</div>
+    <div class="eq f" style="margin-top:36px;font-size:58px"><i>R</i><sub>s</sub> = 2<i>GM</i> / <i>c</i><sup>2</sup></div>
+    <div class="specs f" style="margin-top:auto">
+      <div><span class="k">La Terre, comprimée</span><span class="v">9<small>mm</small></span></div>
+      <div><span class="k">Le Soleil, comprimé</span><span class="v">3<small>km</small></span></div>
+      <div><span class="k">Sgr A*, au centre de notre galaxie</span><span class="v">12,7<small>millions de km</small></span></div>
+      <div><span class="k">M87*, le premier photographié</span><span class="v">19<small>milliards de km</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · LENTILLE -->
+<section class="slide drag-hint" id="s-lens" data-scene="lens" data-ch="II. Ce que voit la lumière" data-sub="La lentille gravitationnelle">
+  <div class="col" style="left:96px;width:640px;pointer-events:none">
+    <div class="h1"><span class="rv"><span>La lumière</span></span><span class="rv"><span>ne tombe pas.</span></span></div>
+    <div class="body" style="margin-top:32px">Elle suit l’espace, et l’espace est courbé. Les étoiles situées derrière le trou noir apparaissent déformées, dédoublées, étirées en anneau. Ce que vous voyez est la vraie Voie lactée, photographiée par l’ESO, déviée en direct.</div>
+    <div class="f" style="margin-top:44px">
+      <div class="label acc">L’ombre</div>
+      <div class="h2" style="margin-top:12px">2,6 fois plus grande que l’horizon.</div>
+      <div class="body" style="margin-top:12px;font-size:20px">La gravité courbe aussi la lumière qui passe juste à côté. L’ombre que l’on voit dépasse donc largement le trou noir lui-même.</div>
+    </div>
+    <div class="label" style="margin-top:auto">Glissez la souris pour tourner autour.</div>
+  </div>
+</section>
+
+<!-- 04 · DISQUE -->
+<section class="slide drag-hint" id="s-disk" data-scene="disk" data-ch="II. Ce que voit la lumière" data-sub="Le disque d’accrétion">
+  <div class="col" style="left:96px;width:620px;pointer-events:none">
+    <div class="h1"><span class="rv"><span>Un disque</span></span><span class="rv"><span>qui fait le tour.</span></span></div>
+    <div class="body" style="margin-top:28px">Le gaz qui tombe s’enroule en disque et chauffe à des millions de degrés. Au bord intérieur, il tourne à <b>la moitié de la vitesse de la lumière</b>.</div>
+    <div class="f body" style="margin-top:24px">L’arc au-dessus du trou noir n’est pas un second disque. C’est <b>l’arrière du même disque</b>, dont la lumière passe par-dessus.</div>
+    <div class="f body" style="margin-top:24px">Le côté qui vient vers nous brille davantage : c’est l’<b>effet Doppler</b>. <button type="button" class="switch" aria-pressed="true"><kbd>D</kbd> Doppler <span id="dopState" class="acc">activé</span></button></div>
+  </div>
+</section>
+
+<!-- 05 · LUMINET -->
+<section class="slide" id="s-luminet" data-scene="st-geodesics" data-ch="II. Ce que voit la lumière" data-sub="Meudon, 1979">
+  <div class="col" style="left:96px;width:760px">
+    <div class="label">Jean-Pierre Luminet, Observatoire de Paris-Meudon</div>
+    <div class="giant rv" style="font-size:220px;margin-top:20px"><span>1979</span></div>
+    <div class="lead" style="margin-top:32px">La première image d’un trou noir est française. Et elle est dessinée à la main.</div>
+    <div class="f body" style="margin-top:28px">Luminet calcule les trajectoires de la lumière sur un ordinateur à cartes perforées, puis reporte le résultat point par point, à l’encre de Chine, sur un négatif photographique. Plus il y a de lumière, plus il serre les points.</div>
+    <div class="f body" style="margin-top:20px">Trente-cinq ans plus tard, le trou noir du film <i>Interstellar</i> reprend la même physique.</div>
+  </div>
+</section>
+
+<!-- 06 · CYGNUS X-1 -->
+<section class="slide" id="s-cyg" data-scene="binary" data-ch="III. Les trouver" data-sub="Cygnus X-1, 1971">
+  <div class="col" style="left:96px;width:900px">
+    <div class="label">Constellation du Cygne, à 7 200 années-lumière</div>
+    <div class="h1" style="margin-top:24px"><span class="rv"><span>Le premier</span></span><span class="rv"><span>suspect.</span></span></div>
+    <div class="body" style="margin-top:28px">Une supergéante bleue perd du gaz. Une partie s’enroule autour d’un compagnon invisible et s’échauffe jusqu’à émettre des rayons X. Ce compagnon pèse <b>21 fois le Soleil</b>. Trop lourd pour être autre chose qu’un trou noir.</div>
+    <div class="f" style="margin-top:48px;max-width:780px">
+      <div class="label acc">Le pari</div>
+      <div class="h2" style="margin-top:12px">Hawking a parié contre.</div>
+      <div class="body" style="margin-top:12px">En 1974, Stephen Hawking parie avec Kip Thorne que Cygnus X-1 n’est pas un trou noir. Il reconnaît sa défaite en 1990.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · S2 -->
+<section class="slide" id="s-s2" data-scene="off" data-ch="III. Les trouver" data-sub="Le centre de la Voie lactée">
+  <canvas id="s2c" class="abs" width="1100" height="1000" style="right:40px;top:40px"></canvas>
+  <div class="col" style="left:96px;width:720px">
+    <div class="label">Sagittarius A*, à 27 000 années-lumière</div>
+    <div class="h1" style="margin-top:24px"><span class="rv"><span>Une étoile</span></span><span class="rv"><span>qui frôle le vide.</span></span></div>
+    <div class="body" style="margin-top:28px">Pendant trente ans, deux équipes suivent l’étoile S2 au centre de notre galaxie. Elle tourne autour d’un point où l’on ne voit rien. Ce point pèse <b>4,3 millions de Soleils</b>. Prix Nobel 2020.</div>
+    <div class="specs" style="margin-top:auto">
+      <div><span class="k">Année</span><span class="v" id="s2year">2002</span></div>
+      <div><span class="k">Distance au trou noir</span><span class="v"><span id="s2r">0</span><small>UA</small></span></div>
+      <div><span class="k">Vitesse de l’étoile</span><span class="v acc"><span id="s2v">0</span><small>km/s</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · LIGO -->
+<section class="slide" id="s-ligo" data-scene="st-waves" data-ch="IV. Les entendre" data-sub="14 septembre 2015">
+  <div class="abs" style="left:96px;top:130px;width:1728px">
+    <div class="label">LIGO, États-Unis, 9 h 50 min 45 s (heure universelle)</div>
+    <div class="h1" style="margin-top:20px">Deux trous noirs fusionnent.</div>
+  </div>
+  <canvas id="gwc" class="abs" width="1728" height="380" style="left:96px;top:360px"></canvas>
+  <div class="abs label" style="left:96px;top:760px"><span class="acc">Hanford</span> et <span class="mag">Livingston</span> : le vrai signal, mesuré à 3 000 km d’écart. Touche J pour l’entendre.</div>
+  <div class="abs" style="left:96px;top:830px;width:1728px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)">
+    <div style="padding:18px 28px 0 0"><div class="label">Masses</div><div class="h2" style="margin-top:8px">36 + 29</div><div class="eq-note">masses solaires</div></div>
+    <div class="f" style="padding:18px 28px 0;border-left:1px solid var(--line)"><div class="label">Après la fusion</div><div class="h2 acc" style="margin-top:8px">62</div><div class="eq-note">3 Soleils partis en ondes, en 0,2 s</div></div>
+    <div class="f" style="padding:18px 28px 0;border-left:1px solid var(--line)"><div class="label">Distance</div><div class="h2" style="margin-top:8px">1,3 milliard</div><div class="eq-note">d’années-lumière</div></div>
+    <div class="f" style="padding:18px 0 0 28px;border-left:1px solid var(--line)"><div class="label">Déformation mesurée</div><div class="h2" style="margin-top:8px">10<sup>−21</sup></div><div class="eq-note">400 fois moins qu’un proton, sur 4 km</div></div>
+  </div>
+</section>
+
+<!-- 09 · EHT -->
+<section class="slide" id="s-eht" data-scene="off" data-ch="V. Les voir" data-sub="10 avril 2019">
+  <div class="abs eht-img" style="right:0;top:0;bottom:0;width:1080px;background:#000 url(assets/img/m87.jpg) 58% 50%/cover"></div>
+  <div class="col" style="left:96px;width:720px">
+    <div class="label">Event Horizon Telescope, galaxie M87</div>
+    <div class="h1" style="margin-top:24px"><span class="rv"><span>La première</span></span><span class="rv"><span>photo.</span></span></div>
+    <div class="body" style="margin-top:28px">Huit radiotélescopes répartis sur la planète observent ensemble. Ils forment un télescope virtuel aussi grand que la Terre. Il faut deux ans pour assembler l’image.</div>
+    <div class="specs f" style="margin-top:auto">
+      <div><span class="k">Masse</span><span class="v">6,5<small>milliards de Soleils</small></span></div>
+      <div><span class="k">Distance</span><span class="v">55<small>millions d’al</small></span></div>
+      <div><span class="k">Taille de l’anneau dans le ciel</span><span class="v">42<small>µas</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · COMPARAISON -->
+<section class="slide" id="s-compare" data-scene="eht" data-ch="V. Les voir" data-sub="Notre calcul et la réalité">
+  <div class="abs" style="left:96px;top:120px;width:1728px">
+    <div class="h1" style="font-size:84px">Et si on floute notre calcul ?</div>
+  </div>
+  <div class="abs" style="left:1024px;top:300px;width:620px;height:620px;background:#000 url(assets/img/m87.jpg) 50% 50%/auto 160%"></div>
+  <div class="abs label" style="left:276px;top:950px;width:620px;text-align:center">Notre trou noir, flouté à la résolution du télescope</div>
+  <div class="abs label" style="left:1024px;top:950px;width:620px;text-align:center">La vraie image de M87*, 2019</div>
+</section>
+
+<!-- 11 · SGR A* -->
+<section class="slide" id="s-sgra" data-scene="off" data-ch="V. Les voir" data-sub="12 mai 2022">
+  <div class="abs" style="left:0;top:0;bottom:0;width:1080px;background:#000 url(assets/img/sgra.jpg) 50% 50%/cover"></div>
+  <div class="col" style="left:1160px;width:664px">
+    <div class="label">Event Horizon Telescope, centre de la Voie lactée</div>
+    <div class="h1" style="margin-top:24px"><span class="rv"><span>Le nôtre.</span></span></div>
+    <div class="body" style="margin-top:28px">Trois ans plus tard, le trou noir autour duquel tourne l’étoile S2. Mille fois moins massif que M87*, mais deux mille fois plus proche : les deux paraissent presque de la même taille dans le ciel.</div>
+  </div>
+</section>
+
+<!-- 12 · LE TEMPS -->
+<section class="slide" id="s-time" data-scene="clock" data-ch="VI. Ce qu’il fait au monde" data-sub="Le temps">
+  <div class="col" style="left:96px;width:820px">
+    <div class="h1"><span class="rv"><span>Près du bord,</span></span><span class="rv"><span>le temps ralentit.</span></span></div>
+    <div class="body" style="margin-top:28px">Deux horloges identiques. L’une reste loin. L’autre est maintenue à 10 % au-dessus de l’horizon. Vue de loin, elle avance <b>3,3 fois moins vite</b>.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;margin-top:56px;border-top:1px solid var(--line)">
+      <div style="padding-top:20px"><div class="label">Horloge lointaine</div><div class="giant" style="font-size:150px;margin-top:10px"><span id="ckFar">0,0</span></div><div class="label">secondes</div></div>
+      <div style="padding:20px 0 0 32px;border-left:1px solid var(--line)"><div class="label acc">Horloge près de l’horizon</div><div class="giant acc" style="font-size:150px;margin-top:10px"><span id="ckNear">0,0</span></div><div class="label">secondes, facteur <span id="ckF">0,30</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · MARÉES -->
+<section class="slide" id="s-tides" data-scene="st-tidal" data-ch="VI. Ce qu’il fait au monde" data-sub="Les marées">
+  <div class="col" style="left:96px;width:900px">
+    <div class="h1"><span class="rv"><span>Spaghettifié,</span></span><span class="rv"><span>ou pas.</span></span></div>
+    <div class="body" style="margin-top:28px">Vos pieds sont plus près du trou noir que votre tête : ils sont attirés plus fort. Cet écart, la force de marée, dépend de la taille du trou noir.</div>
+    <div class="specs" style="margin-top:56px">
+      <div class="f"><span class="k">Petit trou noir, 10 Soleils, à l’horizon</span><span class="v acc">20<small>millions de g</small></span></div>
+      <div class="f"><span class="k">M87*, 6,5 milliards de Soleils, à l’horizon</span><span class="v">0,00000000005<small>g</small></span></div>
+    </div>
+    <div class="f body" style="margin-top:28px">Dans un petit trou noir, on est étiré bien avant l’horizon. Dans un géant, on le traverse sans rien sentir.</div>
+  </div>
+</section>
+
+<!-- 14 · HAWKING -->
+<section class="slide" id="s-hawking" data-scene="far" data-ch="VI. Ce qu’il fait au monde" data-sub="Cambridge, 1974">
+  <div class="col" style="left:96px;width:820px">
+    <div class="label">Stephen Hawking</div>
+    <div class="h1" style="margin-top:24px"><span class="rv"><span>Même les trous noirs</span></span><span class="rv"><span>s’évaporent.</span></span></div>
+    <div class="body" style="margin-top:28px">En combinant relativité et physique quantique, Hawking montre qu’un trou noir rayonne un peu. Très lentement, il perd sa masse et finit par disparaître.</div>
+    <div class="specs f" style="margin-top:56px">
+      <div><span class="k">Âge de l’Univers</span><span class="v">10<sup>10</sup><small>ans</small></span></div>
+      <div><span class="k">Évaporation d’un trou noir d’une masse solaire</span><span class="v acc">10<sup>67</sup><small>ans</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · FIN -->
+<section class="slide no-chrome" id="s-close" data-scene="close">
+  <div class="abs" style="left:0;right:0;bottom:170px;text-align:center"><div class="giant rv" style="font-size:120px"><span>Et à l’intérieur ?</span></div></div>
+  <div class="abs byline"><div class="signature">Created by <strong>zay168</strong></div></div>
+</section>
+
+<!-- 16 · SOURCES -->
+<section class="slide" id="s-sources" data-scene="credits" data-ch="Sources" data-sub="Publications et images">
+  <div class="abs" style="left:96px;top:148px;width:1728px;columns:2;column-gap:96px;font:400 23px/1.38 var(--sans);color:var(--text)">
+    <p><b>Schwarzschild K.</b> (1916). Über das Gravitationsfeld eines Massenpunktes… <i>Sitzungsber. Preuss. Akad. Wiss.</i></p><br>
+    <p><b>Luminet J.-P.</b> (1979). Image of a spherical black hole with thin accretion disk. <i>Astron. Astrophys.</i> 75:228.</p><br>
+    <p><b>Miller-Jones J. et al.</b> (2021). Cygnus X-1 contains a 21-solar mass black hole. <i>Science</i> 371:1046. Vue d’artiste de Cygnus X-1, hors échelle.</p><br>
+    <p><b>Gillessen S. et al.</b> (2017). <i>ApJ</i> 837:30. <b>GRAVITY Collaboration</b> (2018, 2022). <i>A&amp;A</i> 615, L15 ; 657, L12.</p><br>
+    <p><b>Abbott B.P. et al.</b> (2016). Observation of gravitational waves from a binary black hole merger. <i>PRL</i> 116:061102. GWOSC, CC BY 4.0. Signal filtré de 35 à 350 Hz, son théorique transposé de 300 Hz.</p><br>
+    <p><b>EHT Collaboration</b> (2019). First M87 Event Horizon Telescope results I. <i>ApJL</i> 875:L1. (2022) Sgr A*, <i>ApJL</i> 930:L12.</p><br>
+    <p><b>Hawking S.W.</b> (1974). Black hole explosions? <i>Nature</i> 248:30. Évaporation illustrée en temps accéléré.</p><br>
+    <p><b>Images</b> : Voie lactée, ESO/S. Brunier ; M87* et Sgr A*, EHT Collaboration via ESO ; toutes CC BY 4.0. Panorama recadré et déformé par le calcul des trajectoires lumineuses.</p>
+  </div>
+</section>
+
+</div></div>
+<div id="progress"></div>
+<div id="notes"></div>
+<script src="js/sims.js?v=24"></script>
+<script src="js/deck.js?v=24"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="js/scene.js?v=24"></script>
+</body>
+</html>
